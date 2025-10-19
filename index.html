@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pink Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button onclick="press('7')">7</button>
+      <button onclick="press('8')">8</button>
+      <button onclick="press('9')">9</button>
+      <button onclick="press('/')">÷</button>
+      <button onclick="press('4')">4</button>
+      <button onclick="press('5')">5</button>
+      <button onclick="press('6')">6</button>
+      <button onclick="press('*')">×</button>
+      <button onclick="press('1')">1</button>
+      <button onclick="press('2')">2</button>
+      <button onclick="press('3')">3</button>
+      <button onclick="press('-')">-</button>
+      <button onclick="press('0')">0</button>
+      <button onclick="press('.')">.</button>
+      <button onclick="clearDisplay()">del</button>
+      <button onclick="press('+')">+</button>
+      <button onclick="press('%')">%</button>
+      <button onclick="reset()">clear</button>
+      <button class="enter" onclick="calculate()">ENTER</button>
+    </div>
+  </div>
+
+  <script>
+    let expr = '';
+    function press(char) {
+      if(expr === '0') expr = '';
+      expr += char;
+      document.getElementById('display').innerText = expr;
+    }
+    function clearDisplay() {
+      expr = expr.slice(0, -1);
+      document.getElementById('display').innerText = expr || '0';
+    }
+    function reset() {
+      expr = '';
+      document.getElementById('display').innerText = '0';
+    }
+    function calculate() {
+      try {
+        let result = eval(expr.replace('%', '/100'));
+        document.getElementById('display').innerText = result;
+        expr = result.toString();
+      } catch {
+        document.getElementById('display').innerText = 'Error';
+        expr = '';
+      }
+    }
+  </script>
+</body>
+</html>
